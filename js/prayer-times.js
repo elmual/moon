@@ -59,7 +59,24 @@
       el('td', index === IMSAK || index === MAGHRIB ? { class: 'k' } : {}, app.clock(times[index])),
     );
     if (showingRamadan) cells.unshift(el('td', {}, String(day - first + 1)));
-    return el('tr', { 'data-day': day }, el('th', { scope: 'row' }, app.shortDate(day)), ...cells);
+    return el(
+      'tr',
+      { 'data-day': day },
+      el('th', { scope: 'row' }, el('button', { type: 'button', class: 'day' }, app.shortDate(day))),
+      ...cells,
+    );
+  }
+
+  // Cədvəldən gün seçiləndə sətir yerindən tərpənməsin deyə yalnız görünməyən sətrə sürüşdürülür
+  function revealRow(table, row, rebuilt) {
+    const scroller = table.parentNode;
+    if (!row) {
+      if (rebuilt) scroller.scrollTop = 0;
+      return;
+    }
+    const top = row.offsetTop - scroller.scrollTop;
+    const visible = top >= table.tHead.offsetHeight && top + row.offsetHeight <= scroller.clientHeight;
+    if (rebuilt || !visible) scroller.scrollTop = row.offsetTop - scroller.clientHeight / 2;
   }
 
   app.renderPrayerTable = () => {
@@ -74,7 +91,8 @@
     byId('tmon').setAttribute('aria-pressed', !showingRamadan);
     byId('tram').setAttribute('aria-pressed', showingRamadan);
 
-    if (key !== renderedKey) {
+    const rebuilt = key !== renderedKey;
+    if (rebuilt) {
       renderedKey = key;
       const rows = Array.from({ length: end - first }, (_, i) => tableRow(first + i, first, columns));
       table.replaceChildren(tableHead(columns), el('tbody', {}, ...rows));
@@ -84,10 +102,10 @@
     for (const row of table.tBodies[0].rows) {
       const active = Number(row.dataset.day) === selected;
       row.classList.toggle('sel', active);
+      row.querySelector('.day').setAttribute('aria-pressed', active);
       if (active) selectedRow = row;
     }
-    const scroller = table.parentNode;
-    scroller.scrollTop = selectedRow ? selectedRow.offsetTop - scroller.clientHeight / 2 : 0;
+    revealRow(table, selectedRow, rebuilt);
   };
 
   app.renderPrayers = () => {
@@ -136,6 +154,11 @@
     while (ramadan[1] <= app.state.today) setRamadanYear(ramadanYear + 1);
 
     byId('pcity').addEventListener('change', app.renderPrayers);
+    byId('table').addEventListener('click', (event) => {
+      const row = event.target.closest('tbody tr');
+      if (row) app.selectDay(Number(row.dataset.day));
+    });
+    byId('tomoon').addEventListener('click', app.showMoon);
     byId('tmon').addEventListener('click', () => showTable(false));
     byId('tram').addEventListener('click', () => showTable(true));
     setInterval(refresh, REFRESH_INTERVAL);

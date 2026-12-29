@@ -284,3 +284,23 @@ footer h2 {
   padding-top: 22px;
   border-top: 1px solid var(--line);
 }
+#tomoon {
+  margin-left: auto;
+}
+tbody tr {
+  cursor: pointer;
+}
+tbody tr:not(.sel):hover > * {
+  background: var(--deep);
+}
+.day {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  font-weight: inherit;
+  text-align: left;
+}
+.day:hover {
+  background: transparent;
+}

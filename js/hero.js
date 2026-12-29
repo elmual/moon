@@ -25,6 +25,11 @@
 
   app.focusMoon = () => byId('moon').focus({ preventScroll: true });
 
+  app.showMoon = () => {
+    byId('hero').scrollIntoView();
+    app.focusMoon();
+  };
+
   function toggleClouds() {
     const cleared = byId('hero').classList.toggle('clear');
     byId('clear').setAttribute('aria-pressed', cleared);

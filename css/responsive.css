@@ -1,4 +1,7 @@
 @media (max-width: 760px) {
+  #tomoon {
+    margin-left: 0;
+  }
   .view {
     grid-template-columns: minmax(0, 1fr);
     align-content: start;

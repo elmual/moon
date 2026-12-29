@@ -92,8 +92,7 @@
     byId('hyear').addEventListener('change', renderCrescent);
     byId('show').addEventListener('click', () => {
       app.selectDay(firstEveningDay);
-      byId('hero').scrollIntoView();
-      app.focusMoon();
+      app.showMoon();
     });
     byId('toram').addEventListener('click', () => {
       app.showRamadan(Number(byId('hyear').value), byId('city').value);
