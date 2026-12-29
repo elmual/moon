@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="az">
+  <head>
+    <meta charset="utf-8" />
+    <title>Bu gecə Ay</title>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="Ay fazaları təqvimi, namaz, imsak və iftar vaxtları, Ramazan ayparasının Azərbaycan şəhərlərində görünmə vaxtı."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;800&amp;display=swap"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/hero.css" />
+    <link rel="stylesheet" href="css/sections.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <script src="js/config.js" defer></script>
+    <script src="js/dom.js" defer></script>
+    <script src="js/dates.js" defer></script>
+    <script src="js/astronomy.js" defer></script>
+    <script src="js/prayer.js" defer></script>
+    <script src="js/moon.js" defer></script>
+    <script src="js/sky.js" defer></script>
+    <script src="js/hero.js" defer></script>
+    <script src="js/calendar.js" defer></script>
+    <script src="js/crescent.js" defer></script>
+    <script src="js/prayer-times.js" defer></script>
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+    <div class="hero" id="hero">
+      <svg class="stars" id="stars" aria-hidden="true"></svg>
+      <header>
+        <strong>Bu gecə Ay</strong>
+        <nav aria-label="Bölmələr">
+          <a href="#namaz">Namaz</a>
+          <a href="#ramazan">Ramazan</a>
+          <a href="#teqvim">Təqvim</a>
+          <a href="#oxu">Ayı necə oxumalı</a>
+        </nav>
+      </header>
+      <div class="view">
+        <div
+          id="moon"
+          role="slider"
+          tabindex="0"
+          aria-label="Günü dəyiş"
+          aria-valuemin="-3650"
+          aria-valuemax="3650"
+          aria-valuenow="0"
+        >
+          <canvas id="disc" width="480" height="480"></canvas>
+        </div>
+        <div class="info">
+          <p id="day"></p>
+          <h1 id="name" aria-live="polite">Ay</h1>
+          <p id="say"></p>
+          <div class="act">
+            <button type="button" id="clear" aria-pressed="false">Buludları qov</button>
+            <button type="button" id="today" hidden>Bu günə qayıt</button>
+          </div>
+          <p class="hint">Başqa günü görmək üçün Ayı sağa və ya sola sürüşdür.</p>
+        </div>
+      </div>
+      <div class="clouds" id="clouds" aria-hidden="true">
+        <span></span>
+        <span></span>
+      </div>
+      <img class="land" src="images/land.svg" alt="" />
+    </div>
+
+    <main>
+      <section id="namaz">
+        <div>
+          <h2>Namaz, sahur və iftar vaxtları</h2>
+          <label for="pcity">
+            Şəhər
+            <select id="pcity"></select>
+          </label>
+          <p id="pday"></p>
+          <div class="fast">
+            <p>
+              Sahur bitir (imsak)
+              <b id="imsak"></b>
+            </p>
+            <p>
+              İftar (məğrib)
+              <b id="iftar"></b>
+            </p>
+          </div>
+          <p id="soon"></p>
+        </div>
+        <dl id="times"></dl>
+        <div class="all">
+          <div class="tabs">
+            <button type="button" id="tmon"></button>
+            <button type="button" id="tram"></button>
+          </div>
+          <div class="scroll" tabindex="0" role="region" aria-label="Aylıq namaz vaxtları cədvəli">
+            <table id="table"></table>
+          </div>
+        </div>
+      </section>
+      <section id="ramazan">
+        <div>
+          <h2>Ayın ilk ayparası nə vaxt görünəcək</h2>
+          <div class="pick">
+            <label for="hmonth">
+              Ay
+              <select id="hmonth"></select>
+            </label>
+            <label for="city">
+              Şəhər
+              <select id="city"></select>
+            </label>
+            <label for="hyear">
+              İl
+              <select id="hyear"></select>
+            </label>
+          </div>
+          <div aria-live="polite">
+            <p id="hday"></p>
+            <p id="hsay"></p>
+            <p id="hfirst"></p>
+            <p id="hnote"></p>
+          </div>
+          <div class="act">
+            <button type="button" id="show">Həmin axşamın Ayına bax</button>
+            <button type="button" id="toram">Ramazanın imsak və iftar cədvəli</button>
+          </div>
+        </div>
+        <div>
+          <h2>Həmin axşam</h2>
+          <dl id="facts"></dl>
+        </div>
+      </section>
+      <section id="teqvim">
+        <div>
+          <div class="bar">
+            <h2 id="month">Təqvim</h2>
+            <div>
+              <button type="button" id="prev" aria-label="Əvvəlki ay">‹</button>
+              <button type="button" id="fwd" aria-label="Növbəti ay">›</button>
+            </div>
+          </div>
+          <div class="week" aria-hidden="true">
+            <span>B.e.</span>
+            <span>Ç.a.</span>
+            <span>Ç.</span>
+            <span>C.a.</span>
+            <span>C.</span>
+            <span>Ş.</span>
+            <span>B.</span>
+          </div>
+          <div id="grid"></div>
+          <label for="date">
+            Tarixə keç
+            <input type="date" id="date" min="1950-01-01" max="2099-12-31" />
+          </label>
+        </div>
+        <div>
+          <h2>Qarşıdan gələn fazalar</h2>
+          <ol id="next"></ol>
+        </div>
+      </section>
+      <div class="read">
+        <section id="oxu">
+          <h2>Ayı necə oxumalı</h2>
+          <p>
+            Ay özü işıq saçmır, Günəşin işığını qaytarır. Yerin ətrafında dolandıqca onun işıqlı yarısını hər gecə başqa
+            bucaqdan görürük. Bir təzə Aydan o birinə orta hesabla 29,5 gün keçir.
+          </p>
+          <div class="pair" id="pair"></div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <h2>Saytdakı yeniliklər</h2>
+      <p>
+        Son yenilənmə:
+        <time datetime="2026-12-29">29 dekabr 2026</time>
+      </p>
+      <ul class="news">
+        <li>
+          <a href="#namaz">Namaz vaxtları</a>
+          <p>İmsakdan gecə yarısına qədər hər günün vaxtları və növbəti vaxta geri sayım.</p>
+        </li>
+        <li>
+          <a href="#namaz">Sahur və iftar</a>
+          <p>Seçilən günün imsak və iftarı, aylıq cədvəl və Ramazanın hər günü üçün ayrıca cədvəl.</p>
+        </li>
+        <li>
+          <a href="#ramazan">Ramazanın başlanması</a>
+          <p>
+            İlk ayparanın nə vaxt və hansı tərəfdə görünəcəyi. QMİ təqviminə görə Ramazan 8 fevral 2027-də başlayır,
+            bayram 9 martdadır.
+          </p>
+        </li>
+        <li>
+          <a href="#ramazan">Bütün hicri aylar</a>
+          <p>Təkcə Ramazan yox, 12 hicri ayın hər birinin ilk ayparası.</p>
+        </li>
+        <li>
+          <a href="#namaz">Şəhərlər</a>
+          <p>Bakı, Gəncə, Lənkəran, Naxçıvan, Quba, Şəki və Şuşa.</p>
+        </li>
+        <li>
+          <a href="#ramazan">Ayın olduğu yer</a>
+          <p>“Hara baxmalı” sətri indi Günəşin batdığı nöqtəyə görə hesablanır.</p>
+        </li>
+      </ul>
+      <p class="note">
+        Vaxtlar Bakı vaxtı ilədir və təxmini hesablanıb, bir neçə dəqiqə fərqlənə bilər. Ayın görünüşü Şimal yarımkürəsi
+        üçündür. Aypara hesabı açıq hava və maneəsiz qərb üfüqü üçündür. Namaz vaxtları QMİ təqviminin üsulu ilə
+        hesablanır, rəsmi cədvəldən bir dəqiqə fərqlənə bilər.
+      </p>
+    </footer>
+  </body>
+</html>

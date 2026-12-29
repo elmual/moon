@@ -1,0 +1,286 @@
+[hidden] {
+  display: none !important;
+}
+
+main section {
+  padding-block: clamp(40px, 6vw, 76px);
+}
+#teqvim,
+#ramazan,
+#namaz {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 40px 6vw;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.bar div {
+  display: flex;
+  gap: 8px;
+}
+.bar button {
+  width: 44px;
+  padding: 0;
+  font-size: 22px;
+  line-height: 1;
+}
+.week,
+#grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+}
+.week {
+  color: var(--soft);
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+#grid button {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  border: 0;
+  border-radius: 14px;
+  padding: 8px 0;
+  font-size: 16px;
+  line-height: 1.2;
+}
+#grid svg {
+  width: min(42px, 76%);
+}
+#grid [aria-pressed="true"] {
+  background: var(--low);
+  color: #fff;
+  font-weight: 800;
+}
+#grid .now {
+  box-shadow: inset 0 0 0 2px var(--hot);
+}
+label {
+  display: block;
+  margin-top: 18px;
+  color: var(--soft);
+}
+label input,
+label select {
+  margin-left: 8px;
+  color: var(--ink);
+}
+select option {
+  background: var(--land);
+  color: var(--ink);
+}
+.pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+#hday {
+  margin-top: 28px;
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+#hsay,
+#hfirst,
+#hnote {
+  max-width: 56ch;
+  margin-top: 12px;
+}
+#hfirst {
+  font-size: 20px;
+  font-weight: 800;
+}
+#hnote {
+  color: var(--soft);
+}
+#facts div,
+#times div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+}
+#facts,
+#times {
+  margin-top: 20px;
+}
+#facts dt,
+#times dt {
+  color: var(--soft);
+}
+#facts dd,
+#times dd {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: right;
+}
+#times .on dt,
+#times .on dd {
+  color: var(--hot);
+}
+#pday {
+  margin-top: 18px;
+  font-size: 20px;
+}
+.fast {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 48px;
+  margin-top: 18px;
+}
+.fast b {
+  display: block;
+  font-size: clamp(44px, 7vw, 68px);
+  font-weight: 800;
+  line-height: 1;
+}
+#soon {
+  margin-top: 18px;
+  min-height: 1.5em;
+}
+.all {
+  grid-column: 1/-1;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.tabs [aria-pressed="true"] {
+  background: var(--low);
+  border-color: var(--low);
+  font-weight: 800;
+}
+.scroll {
+  overflow: auto;
+  max-height: 440px;
+  position: relative;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+th,
+td {
+  padding: 8px 10px;
+  text-align: right;
+  border-top: 1px solid var(--line);
+}
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--land);
+  border: 0;
+  color: var(--soft);
+  font-weight: 400;
+  font-size: 16px;
+}
+tr > :first-child {
+  text-align: left;
+  position: sticky;
+  left: 0;
+  background: var(--land);
+}
+thead th:first-child {
+  z-index: 2;
+}
+tbody th {
+  font-weight: 500;
+}
+td.k {
+  font-weight: 800;
+}
+tr.sel > * {
+  background: var(--low);
+  color: #fff;
+}
+#next {
+  list-style: none;
+  margin-top: 20px;
+}
+#next li {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+}
+#next b {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+#next span {
+  color: var(--soft);
+}
+.read {
+  background: var(--deep);
+}
+.read p {
+  max-width: 62ch;
+  margin-top: 16px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 5vw;
+  margin-top: 28px;
+}
+.pair div {
+  display: grid;
+  grid-template-columns: clamp(72px, 13vw, 140px) 1fr;
+  gap: 20px;
+  align-items: center;
+}
+.pair p {
+  margin: 0;
+}
+.pair b {
+  display: block;
+  font-size: 22px;
+}
+footer {
+  padding-block: clamp(40px, 6vw, 76px) 34px;
+  color: var(--soft);
+  font-size: 16px;
+}
+footer h2 {
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+.news {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 24px 5vw;
+  margin: 28px 0 36px;
+  padding: 0;
+  list-style: none;
+}
+.news a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 800;
+}
+.note {
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}

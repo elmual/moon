@@ -1,0 +1,81 @@
+window.MoonApp = {
+  DAY: 864e5,
+  HOUR: 36e5,
+  MINUTE: 6e4,
+  BAKU_OFFSET: 4 * 36e5,
+  RAD: Math.PI / 180,
+
+  MIN_DAY: Date.UTC(1950, 0, 1) / 864e5,
+  MAX_DAY: Date.UTC(2099, 11, 31) / 864e5,
+
+  MONTHS: [
+    'yanvar',
+    'fevral',
+    'mart',
+    'aprel',
+    'may',
+    'iyun',
+    'iyul',
+    'avqust',
+    'sentyabr',
+    'oktyabr',
+    'noyabr',
+    'dekabr',
+  ],
+  WEEKDAYS: ['bazar', 'bazar ertəsi', 'çərşənbə axşamı', 'çərşənbə', 'cümə axşamı', 'cümə', 'şənbə'],
+  HIJRI_MONTHS: [
+    'Məhərrəm',
+    'Səfər',
+    'Rəbiüləvvəl',
+    'Rəbiülaxır',
+    'Cəmadiyüləvvəl',
+    'Cəmadiyülaxır',
+    'Rəcəb',
+    'Şaban',
+    'Ramazan',
+    'Şəvval',
+    'Zilqədə',
+    'Zilhiccə',
+  ],
+  RAMADAN: 9,
+  SHAWWAL: 10,
+  FIRST_HIJRI_YEAR: 1445,
+  HIJRI_YEAR_COUNT: 31,
+
+  MAIN_PHASES: { 0: 'Təzə Ay', 90: 'Birinci rüb', 180: 'Bədirlənmiş Ay', 270: 'Son rüb' },
+  PHASE_TEXT: {
+    'Təzə Ay': 'Ay Günəşlə eyni tərəfdədir, ona görə bu gecə görünmür. Ulduzlara baxmaq üçün yaxşı vaxtdır.',
+    'Artan aypara': 'Nazik aypara gün batandan sonra qərb tərəfdə görünür.',
+    'Birinci rüb': 'Ayın sağ yarısı işıqlıdır. Axşam cənubda olur, gecəyarısına yaxın batır.',
+    'Dolan Ay': 'Ay hər gecə bir az da böyüyür və gecənin çox hissəsini göydə qalır.',
+    'Bədirlənmiş Ay': 'Ay bütöv işıqlanıb. Gün batanda doğur, səhərə qədər göydə qalır.',
+    'Kiçilən Ay': 'Ay hər gecə bir az gec doğur və səhər də göydə görünür.',
+    'Son rüb': 'Ayın sol yarısı işıqlıdır. Gecəyarısına yaxın doğur, səhər cənubda olur.',
+    'Azalan aypara': 'Nazik aypara səhərə yaxın, gün çıxmamış şərqdə görünür.',
+  },
+
+  // prayer: QMİ cədvəlinin namaz üçün işlətdiyi yer, şəhərin öz koordinatından fərqlidirsə
+  CITIES: [
+    { name: 'Bakı', locative: 'Bakıda', lat: 40.41, lon: 49.87 },
+    { name: 'Gəncə', locative: 'Gəncədə', lat: 40.68, lon: 46.36 },
+    {
+      name: 'Lənkəran',
+      locative: 'Lənkəranda',
+      lat: 38.75,
+      lon: 48.85,
+      prayer: { lat: 40.41, lon: 49.87, addMinutes: 5 },
+    },
+    { name: 'Naxçıvan', locative: 'Naxçıvanda', lat: 39.21, lon: 45.41 },
+    { name: 'Quba', locative: 'Qubada', lat: 41.36, lon: 48.51, prayer: { lat: 40.58, lon: 48.41 } },
+    { name: 'Şəki', locative: 'Şəkidə', lat: 41.19, lon: 47.17 },
+    { name: 'Şuşa', locative: 'Şuşada', lat: 39.76, lon: 46.75, prayer: { lat: 39.76, lon: 46.91 } },
+  ],
+
+  // QMİ-nin elan etdiyi tarixlər (qafqazislam.com, report.az)
+  OFFICIAL_RAMADAN: { 1445: '2024-03-11', 1446: '2025-03-01', 1447: '2026-02-19', 1448: '2027-02-08' },
+  OFFICIAL_EID: { 1447: '2026-03-20', 1448: '2027-03-09' },
+
+  PRAYERS: ['İmsak', 'Sübh', 'Gün çıxır', 'Zöhr', 'Əsr', 'Gün batır', 'Məğrib', 'İşa', 'Gecə yarısı'],
+  IMSAK: 0,
+  MAGHRIB: 6,
+};

@@ -1,0 +1,31 @@
+@media (max-width: 760px) {
+  .view {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    padding-bottom: 20svh;
+  }
+  #moon {
+    width: min(74vw, 42svh);
+  }
+  .clouds span:first-child {
+    top: 10%;
+    height: 34%;
+  }
+  .clouds span:last-child {
+    top: 24%;
+    height: 36%;
+  }
+  #teqvim,
+  #ramazan,
+  #namaz,
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
