@@ -15,7 +15,7 @@
     });
     app.fillSelect(
       'hyear',
-      years.map(({ year, start }) => [year, `${app.dateParts(start).year} (hicri ${year})`]),
+      years.map(({ year, start }) => [year, `${app.monthTitle(app.dateParts(start))} (hicri ${year})`]),
     );
     byId('hyear').value = keepYear || (years.find(({ start }) => start >= app.state.today) || years[0]).year;
   }

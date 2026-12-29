@@ -56,7 +56,7 @@ main section {
   width: min(42px, 76%);
 }
 #grid [aria-pressed="true"] {
-  background: var(--low);
+  background: var(--active);
   color: #fff;
   font-weight: 800;
 }
@@ -158,8 +158,8 @@ select option {
   margin-bottom: 14px;
 }
 .tabs [aria-pressed="true"] {
-  background: var(--low);
-  border-color: var(--low);
+  background: var(--active);
+  border-color: var(--active);
   font-weight: 800;
 }
 .scroll {
@@ -205,7 +205,7 @@ td.k {
   font-weight: 800;
 }
 tr.sel > * {
-  background: var(--low);
+  background: var(--active);
   color: #fff;
 }
 #next {
