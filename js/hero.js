@@ -19,7 +19,10 @@
     setText('say', `${PHASE_TEXT[phase]} Diskin ${percent} faizi işıqlıdır, Ayın yaşı ${age} gündür.`);
     byId('today').hidden = selected === today;
     byId('date').value = app.isoDay(selected);
-    byId('moon').setAttribute('aria-valuenow', selected - today);
+    const moon = byId('moon');
+    moon.setAttribute('aria-valuemin', app.MIN_DAY - today);
+    moon.setAttribute('aria-valuemax', app.MAX_DAY - today);
+    moon.setAttribute('aria-valuenow', selected - today);
     byId('moon').setAttribute('aria-valuetext', `${app.fullDate(selected)}, ${phase}`);
   };
 
