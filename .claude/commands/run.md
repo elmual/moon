@@ -1,1 +1,0 @@
-proyekti browser-de ac
